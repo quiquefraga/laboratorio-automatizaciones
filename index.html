@@ -1,0 +1,276 @@
+
+<!DOCTYPE html>
+<html lang="es-AR"><head><meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mDyQ94xzhTpNkSgoX4z8V1CsOOFzyfqm1llK0d8cIFY='; style-src 'sha256-V7Ca1e2g52O42ZtiudtwQat7nquA+iH4QCaNGpw3ZWw='; connect-src 'none'; img-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer">
+<title>Laboratorio de Automatizaciones</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f9;color:#172338;font:16px system-ui,sans-serif}main{max-width:800px;margin:auto;padding:20px}header{background:#142840;color:white;padding:32px 24px;border-radius:20px}header small{letter-spacing:2px;color:#9ee5d9}h1{font-size:clamp(28px,6vw,40px);line-height:1.15}header p{color:#d7e5ef}p{line-height:1.6}.panel{background:white;padding:24px;margin-top:20px;border-radius:16px;border:1px solid #dce3eb}.privacy{background:#e8f3f1;color:#28564f;padding:16px;border-radius:12px;margin-top:20px;font-size:14px}.field{margin:24px 0}label{display:block;font-size:13px;font-weight:750;letter-spacing:1px;color:#176b64;margin-bottom:7px}.question{display:block;font-weight:600;margin-bottom:10px}textarea,select{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:9px;background:#f8fafc;color:#172338;font:inherit}textarea{min-height:90px;resize:vertical}textarea:focus,select:focus,button:focus-visible{outline:2px solid #27978b;outline-offset:2px}h2{margin-top:0;font-size:23px}.description{color:#64748b;font-size:14px}.flow{max-width:540px;margin:24px auto}.node{background:#f8fafc;border:1px solid #cbd5e1;border-left:5px solid #27978b;padding:17px;border-radius:10px}.node strong{display:block;font-size:12px;letter-spacing:1px;color:#176b64;margin-bottom:7px}.node span,.summary{white-space:pre-wrap;overflow-wrap:anywhere}.human{background:#eef2ff;border-left-color:#5969ad}.arrow{text-align:center;font-size:25px;color:#64748b;padding:4px}.summary{background:#142840;color:#e2e8f0;padding:20px;border-radius:12px;line-height:1.7;font-size:14px}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}button{flex:1;padding:14px 18px;border:0;border-radius:9px;font:inherit;font-weight:600;cursor:pointer}.primary{background:#176b64;color:white}.secondary{background:#e2e8f0;color:#334155}#status{font-size:14px;color:#176b64;min-height:22px;margin-top:12px}footer{text-align:center;color:#64748b;font-size:12px;padding:25px 10px}@media(max-width:500px){main{padding:12px}.panel{padding:18px}.actions{flex-direction:column}}
+</style></head>
+
+<body>
+<main>
+
+<header>
+<small>LABORATORIO DE AUTOMATIZACIONES</small>
+<h1>¿Qué podrías automatizar en tu trabajo?</h1>
+<p>Identificá una tarea repetitiva y diseñá un flujo de automatización.</p>
+</header>
+
+<div class="privacy">
+<strong>Privacidad:</strong> la aplicación no almacena ni transmite tus respuestas. Usá información ficticia o no confidencial. El navegador, sus extensiones y el portapapeles pueden tener mecanismos propios de almacenamiento.
+</div>
+
+<noscript>Activá JavaScript para utilizar el ejercicio.</noscript>
+
+<section class="panel">
+
+<h2>Diseñá tu automatización</h2>
+
+<p class="description">
+Pensá en una actividad concreta de tu trabajo cotidiano.
+</p>
+
+<div class="field">
+<label for="task">01 — TAREA</label>
+<span class="question" id="q-task">
+¿Qué actividad realizás habitualmente?
+</span>
+<textarea id="task"
+aria-describedby="q-task"
+maxlength="3000"
+autocomplete="off"
+spellcheck="false"
+autocorrect="off"
+autocapitalize="off"
+placeholder="Ej.: Revisar órdenes de compra."></textarea>
+</div>
+
+<div class="field">
+<label for="frequency">02 — FRECUENCIA</label>
+<span class="question" id="q-frequency">
+¿Cada cuánto realizás esta tarea?
+</span>
+<select id="frequency"
+aria-describedby="q-frequency"
+autocomplete="off">
+<option value="">Seleccioná una opción</option>
+<option>Diariamente</option>
+<option>Semanalmente</option>
+<option>Mensualmente</option>
+<option>Ante un evento específico</option>
+<option>Ocasionalmente</option>
+</select>
+</div>
+
+<div class="field">
+<label for="trigger">03 — DISPARADOR / TRIGGER</label>
+<span class="question" id="q-trigger">
+¿Qué evento debería iniciar la automatización?
+</span>
+<textarea id="trigger"
+aria-describedby="q-trigger"
+maxlength="3000"
+autocomplete="off"
+spellcheck="false"
+autocorrect="off"
+autocapitalize="off"
+placeholder="Ej.: Recepción de un nuevo expediente."></textarea>
+</div>
+
+<div class="field">
+<label for="inputs">04 — DATOS DE ENTRADA / INPUT</label>
+<span class="question" id="q-inputs">
+¿Qué información necesita el proceso?
+</span>
+<textarea id="inputs"
+aria-describedby="q-inputs"
+maxlength="3000"
+autocomplete="off"
+spellcheck="false"
+autocorrect="off"
+autocapitalize="off"
+placeholder="Ej.: Documentos PDF, planillas y normativa."></textarea>
+</div>
+
+<div class="field">
+<label for="process">05 — PROCESAMIENTO / WORKFLOW</label>
+<span class="question" id="q-process">
+¿Qué acciones debería realizar el sistema?
+</span>
+<textarea id="process"
+aria-describedby="q-process"
+maxlength="3000"
+autocomplete="off"
+spellcheck="false"
+autocorrect="off"
+autocapitalize="off"
+placeholder="Ej.: Extraer información y detectar documentación faltante."></textarea>
+</div>
+
+<div class="field">
+<label for="output">06 — RESULTADO / OUTPUT</label>
+<span class="question" id="q-output">
+¿Qué debería entregar la automatización?
+</span>
+<textarea id="output"
+aria-describedby="q-output"
+maxlength="3000"
+autocomplete="off"
+spellcheck="false"
+autocorrect="off"
+autocapitalize="off"
+placeholder="Ej.: Informe preliminar de inconsistencias."></textarea>
+</div>
+
+<div class="field">
+<label for="human">07 — SUPERVISIÓN HUMANA</label>
+<span class="question" id="q-human">
+¿Qué debería revisar o decidir una persona?
+</span>
+<textarea id="human"
+aria-describedby="q-human"
+maxlength="3000"
+autocomplete="off"
+spellcheck="false"
+autocorrect="off"
+autocapitalize="off"
+placeholder="Ej.: Validar las observaciones antes de emitir el informe."></textarea>
+</div>
+
+<div class="field">
+<label for="risk">08 — NIVEL DE RIESGO ESTIMADO</label>
+<span class="question" id="q-risk">
+¿Qué nivel de riesgo podría tener?
+</span>
+<select id="risk"
+aria-describedby="q-risk"
+autocomplete="off">
+<option value="">Seleccioná una opción</option>
+<option>Bajo</option>
+<option>Medio</option>
+<option>Alto</option>
+<option>Requiere evaluación adicional</option>
+</select>
+</div>
+
+<div class="field">
+<label for="benefit">09 — BENEFICIO ESPERADO</label>
+<span class="question" id="q-benefit">
+¿Qué mejorarías automatizando esta tarea?
+</span>
+<textarea id="benefit"
+aria-describedby="q-benefit"
+maxlength="3000"
+autocomplete="off"
+spellcheck="false"
+autocorrect="off"
+autocapitalize="off"
+placeholder="Ej.: Reducir tiempos y mejorar la trazabilidad."></textarea>
+</div>
+
+</section>
+
+<section class="panel">
+
+<h2>Tu flujo de trabajo</h2>
+
+<p class="description">
+Se actualiza a medida que completás los campos.
+</p>
+
+<div class="flow">
+
+<div class="node">
+<strong>DISPARADOR</strong>
+<span id="view-trigger"></span>
+</div>
+
+<div class="arrow" aria-hidden="true">↓</div>
+
+<div class="node">
+<strong>DATOS DE ENTRADA</strong>
+<span id="view-inputs"></span>
+</div>
+
+<div class="arrow" aria-hidden="true">↓</div>
+
+<div class="node">
+<strong>PROCESAMIENTO</strong>
+<span id="view-process"></span>
+</div>
+
+<div class="arrow" aria-hidden="true">↓</div>
+
+<div class="node">
+<strong>RESULTADO PRELIMINAR</strong>
+<span id="view-output"></span>
+</div>
+
+<div class="arrow" aria-hidden="true">↓</div>
+
+<div class="node human">
+<strong>SUPERVISIÓN HUMANA</strong>
+<span id="view-human"></span>
+</div>
+
+</div>
+
+</section>
+
+<section class="panel">
+
+<h2>Tu propuesta de automatización</h2>
+
+<p class="description">
+Copiala únicamente si querés conservarla.
+</p>
+
+<div class="summary" id="summary"></div>
+
+<div class="actions">
+
+<button type="button"
+class="primary"
+id="copyButton">
+Copiar propuesta
+</button>
+
+<button type="button"
+class="secondary"
+id="resetButton">
+Reiniciar ejercicio
+</button>
+
+</div>
+
+<div id="status" role="status" aria-live="polite"></div>
+
+</section>
+
+<footer>
+Laboratorio de Automatizaciones · Enrique Fraga | Formación Ejecutiva en IA
+</footer>
+
+</main><script>
+"use strict";
+const fields = [["task","Tarea"],["frequency","Frecuencia"],["trigger","Disparador"],["inputs","Datos de entrada"],["process","Procesamiento"],["output","Resultado esperado"],["human","Supervisión humana"],["risk","Nivel de riesgo estimado"],["benefit","Beneficio esperado"]];
+const flow = ["trigger","inputs","process","output","human"];
+const el = id => document.getElementById(id);
+const value = id => el(id).value.trim();
+const summary = () => "PROPUESTA DE AUTOMATIZACIÓN\n\n" + fields.map(([id,label]) => label.toUpperCase()+"\n"+(value(id)||"Pendiente de completar")).join("\n\n");
+function update(){
+  flow.forEach(id => {el("view-"+id).textContent=value(id)||"Pendiente de completar";});
+  el("summary").textContent=summary();
+  el("status").textContent="";
+}
+function clearExercise(){fields.forEach(([id])=>{el(id).value="";});update();}
+fields.forEach(([id])=>{el(id).addEventListener("input",update);el(id).addEventListener("change",update);});
+el("copyButton").addEventListener("click",async()=>{
+  try{await navigator.clipboard.writeText(summary());el("status").textContent="Propuesta copiada. El portapapeles puede conservar el contenido.";}
+  catch{el("status").textContent="No se pudo copiar automáticamente. Seleccioná el texto y copialo manualmente.";}
+});
+el("resetButton").addEventListener("click",()=>{if(window.confirm("¿Querés borrar todos los campos?")){clearExercise();el("status").textContent="Ejercicio reiniciado.";window.scrollTo(0,0);}});
+window.addEventListener("pageshow",clearExercise);
+window.addEventListener("pagehide",clearExercise);
+clearExercise();
+</script></body></html>
